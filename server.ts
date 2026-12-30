@@ -807,8 +807,9 @@ async function startServer() {
 
   // --- Standalone GitHub HTML Export ---
   const exportHtmlPath = path.resolve(__dirname, 'public', 'temanberes-github.html');
-  const sendExportHtml = (res: Response, mode: 'html' | 'text' | 'download') => {
-    if (!fs.existsSync(exportHtmlPath)) {
+  const exportLightHtmlPath = path.resolve(__dirname, 'public', 'temanberes-ringan.html');
+  const sendExportFile = (filePath: string, res: Response, mode: 'html' | 'text' | 'download') => {
+    if (!fs.existsSync(filePath)) {
       res.status(404).send('File export HTML tidak ditemukan.');
       return;
     }
@@ -820,11 +821,13 @@ async function startServer() {
     } else {
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
     }
-    res.sendFile(exportHtmlPath);
+    res.sendFile(filePath);
   };
-  app.get('/temanberes-github.html', (_req, res) => sendExportHtml(res, 'html'));
-  app.get('/temanberes-html.txt', (_req, res) => sendExportHtml(res, 'text'));
-  app.get('/download/temanberes-index.html', (_req, res) => sendExportHtml(res, 'download'));
+  app.get('/temanberes-github.html', (_req, res) => sendExportFile(exportHtmlPath, res, 'html'));
+  app.get('/temanberes-html.txt', (_req, res) => sendExportFile(exportHtmlPath, res, 'text'));
+  app.get('/download/temanberes-index.html', (_req, res) => sendExportFile(exportHtmlPath, res, 'download'));
+  app.get('/temanberes-ringan.txt', (_req, res) => sendExportFile(exportLightHtmlPath, res, 'text'));
+  app.get('/download/index.html', (_req, res) => sendExportFile(exportLightHtmlPath, res, 'download'));
 
   // --- Frontend Serving ---
   if (process.env.NODE_ENV === 'production') {
