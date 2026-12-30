@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --tb-bg: #fff4de;
+  --tb-box: #fffdf8;
+  --tb-ink: #0a2f3c;
+  --tb-mute: #5b7882;
+  --tb-line: #eadfc6;
+  --tb-brand: #067a7e;
+  --tb-brand-dark: #05666a;
+  --tb-soft: #dff4f4;
+  --tb-header: #067a7e;
+  --tb-header-ring: #86d3d6;
+  --tb-cta: #ff7a66;
+  --tb-cta-ink: #2b0d08;
+  --tb-gold: #ffc531;
+}
+
+.dark {
+  color-scheme: dark;
+  --tb-bg: #08161d;
+  --tb-box: #10262f;
+  --tb-ink: #e6f3f6;
+  --tb-mute: #9bb7c1;
+  --tb-line: #234450;
+  --tb-brand: #55d0d2;
+  --tb-brand-dark: #3ab9bc;
+  --tb-soft: #12393c;
+  --tb-header: #072936;
+  --tb-header-ring: #1c5a63;
+  --tb-cta: #ff7a66;
+  --tb-cta-ink: #2b0d08;
+  --tb-gold: #ffc531;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--tb-bg);
+  color: var(--tb-ink);
+  font-family: "Figtree", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Fredoka", system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tb-gold);
+  outline-offset: 2px;
+}
+
+/* Subtle celebratory header sparkles matching original TemanBeres */
+@keyframes tb-burst {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.3) translateY(8px);
+    opacity: 0;
+  }
+}
+
+.tb-firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: tb-burst 2.4s ease-out infinite;
+  box-shadow:
+    0 -40px, 28px -28px, 40px 0, 28px 28px,
+    0 40px, -28px 28px, -40px 0, -28px -28px,
+    15px -37px, 37px -15px, 37px 15px, 15px 37px,
+    -15px 37px, -37px 15px, -37px -15px, -15px -37px;
+}
+
+@media (max-width: 899px) {
+  .tb-firework {
+    width: 4px;
+    height: 4px;
+    box-shadow:
+      0 -20px, 14px -14px, 20px 0, 14px 14px,
+      0 20px, -14px 14px, -20px 0, -14px -14px;
+  }
+}
+
+@keyframes tb-shimmer {
+  50% {
+    transform: rotate(22deg) scale(1.12);
+  }
+}
+
+.tb-badge-spin {
+  animation: tb-shimmer 2.4s ease-in-out infinite;
+}
+
+@keyframes tb-ping-soft {
+  to {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.tb-pin-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--tb-gold);
+  animation: tb-ping-soft 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tb-firework,
+  .tb-badge-spin,
+  .tb-pin-pulse::after {
+    animation: none !important;
+  }
+  .tb-firework {
+    opacity: 0.45;
+  }
+}

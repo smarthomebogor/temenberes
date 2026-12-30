@@ -1,0 +1,27 @@
+{
+  "adminPasscodeHash": null,
+  "rooms": [
+    {
+      "id": "KbylIquvr3o",
+      "code": "CB-GD7R",
+      "accessKey": "sxokb4zEQtW3VAlvT_NKSAz0",
+      "customerName": "Dicky Nurjaya",
+      "customerWa": "+628137000432",
+      "city": "KABUPATEN BOGOR",
+      "address": "",
+      "note": "",
+      "durationHours": 1,
+      "estimatedCost": 30000,
+      "scheduleDate": "2026-12-31",
+      "scheduleTime": "08.00 WIB",
+      "mode": "online",
+      "status": "waiting",
+      "createdAt": "2026-12-30T11:40:45.518Z",
+      "activatedAt": null,
+      "startedAt": null,
+      "closedAt": null,
+      "unreadForAdmin": 0,
+      "messages": []
+    }
+  ]
+}
